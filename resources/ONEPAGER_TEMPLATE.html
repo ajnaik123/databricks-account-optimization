@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{CUSTOMER_NAME}} Databricks Optimization — One Pager</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --red: #FF3621;
+    --dark: #1B3139;
+    --darker: #0F1F25;
+    --navy: #003159;
+    --green: #00A972;
+    --blue: #137CBD;
+    --orange: #FF6F00;
+    --yellow: #FFB020;
+    --light: #F7F8FA;
+    --white: #FFFFFF;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-400: #9CA3AF;
+    --gray-600: #4B5563;
+    --gray-800: #1F2937;
+  }
+
+  @page { size: letter; margin: 0; }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .page { page-break-after: always; box-shadow: none !important; }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #E5E7EB;
+    color: var(--gray-800);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .page {
+    width: 11in;
+    min-height: 8.5in;
+    background: var(--white);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  /* -- Header -- */
+  .header {
+    background: linear-gradient(135deg, var(--darker) 0%, var(--navy) 100%);
+    color: white;
+    padding: 24px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-left h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .header-left .sub {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.6;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .header-right .big {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .header-right .label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.5;
+    margin-top: 2px;
+  }
+
+  .red-bar {
+    height: 3px;
+    background: var(--red);
+  }
+
+  /* -- Body -- */
+  .body {
+    padding: 20px 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* -- Cards -- */
+  .opt-card {
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .card-header h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .priority {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .p0 { background: #FEE2E2; color: #B91C1C; }
+  .p1 { background: #FEF3C7; color: #92400E; }
+  .p2 { background: #DBEAFE; color: #1E40AF; }
+
+  .card-header.red { background: #FFF5F5; }
+  .card-header.red h3 { color: #B91C1C; }
+  .card-header.amber { background: #FFFBEB; }
+  .card-header.amber h3 { color: #92400E; }
+  .card-header.blue { background: #EFF6FF; }
+  .card-header.blue h3 { color: #1E40AF; }
+
+  .card-body {
+    padding: 14px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .savings-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .savings-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .savings-label {
+    font-size: 10px;
+    color: var(--gray-400);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .finding {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--gray-600);
+  }
+
+  .finding strong { color: var(--gray-800); }
+
+  .actions {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .actions li {
+    font-size: 10.5px;
+    line-height: 1.5;
+    padding: 2px 0 2px 14px;
+    position: relative;
+    color: var(--gray-600);
+  }
+
+  .actions li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .actions ul { list-style: none; }
+
+  /* -- Timeline bar -- */
+  .timeline-section {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  .timeline-section h3 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+  }
+
+  .timeline-bar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    height: 52px;
+  }
+
+  .phase {
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .phase .name {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .phase .desc {
+    font-size: 9px;
+    opacity: 0.7;
+    margin-top: 1px;
+    line-height: 1.3;
+  }
+
+  .phase-red { background: var(--red); color: white; }
+  .phase-orange { background: var(--orange); color: white; }
+  .phase-blue { background: var(--blue); color: white; }
+  .phase-green { background: var(--green); color: white; }
+
+  /* -- Footer -- */
+  .footer {
+    background: var(--gray-100);
+    padding: 10px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .footer .metrics {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer .metric {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .footer .metric .val {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--gray-800);
+  }
+
+  .footer .metric .lbl {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* -- Mini tables inside cards -- */
+  .mini-table {
+    width: 100%;
+    font-size: 10px;
+    border-collapse: collapse;
+    margin-top: 4px;
+  }
+
+  .mini-table th {
+    text-align: left;
+    font-weight: 700;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 6px;
+    border-bottom: 1.5px solid var(--gray-200);
+    color: var(--gray-400);
+  }
+
+  .mini-table td {
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-600);
+  }
+
+  .mini-table .highlight { color: var(--red); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <h1>{{CUSTOMER_NAME}} — Databricks Platform Optimization</h1>
+      <div class="sub">Prepared by {{AUTHOR_NAME}}, {{AUTHOR_TITLE}} &nbsp;|&nbsp; {{DATE}}</div>
+    </div>
+    <div class="header-right">
+      <div class="big">{{SAVINGS_RANGE}}</div>
+      <div class="label">Annualized Savings</div>
+    </div>
+  </div>
+  <div class="red-bar"></div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <!-- CARD 1: Typically the highest-priority optimization -->
+    <!-- Replace content based on analysis findings -->
+    <div class="opt-card">
+      <div class="card-header red">
+        <h3>{{CARD_1_TITLE}}</h3>
+        <span class="priority p0">{{CARD_1_PRIORITY}}</span>
+      </div>
+      <div class="card-body">
+        <div class="savings-row">
+          <span class="savings-value">{{CARD_1_SAVINGS}}</span>
+          <span class="savings-label">{{CARD_1_SAVINGS_LABEL}}</span>
+        </div>
+        <div class="finding">
+          {{CARD_1_FINDING}}
+        </div>
+        <!-- Optional: mini-table with specific data points -->
+        <!--
+        <table class="mini-table">
+          <tr><th>Item</th><th>Current</th><th>Action</th></tr>
+          <tr><td>...</td><td>...</td><td class="highlight">...</td></tr>
+        </table>
+        -->
+        <div class="actions">
+          <ul>
+            <li>{{CARD_1_ACTION_1}}</li>
+            <li>{{CARD_1_ACTION_2}}</li>
+            <li>{{CARD_1_ACTION_3}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="opt-card">
+      <div class="card-header red">
+        <h3>{{CARD_2_TITLE}}</h3>
+        <span class="priority p0">{{CARD_2_PRIORITY}}</span>
+      </div>
+      <div class="card-body">
+        <div class="savings-row">
+          <span class="savings-value">{{CARD_2_SAVINGS}}</span>
+          <span class="savings-label">{{CARD_2_SAVINGS_LABEL}}</span>
+        </div>
+        <div class="finding">
+          {{CARD_2_FINDING}}
+        </div>
+        <div class="actions">
+          <ul>
+            <li>{{CARD_2_ACTION_1}}</li>
+            <li>{{CARD_2_ACTION_2}}</li>
+            <li>{{CARD_2_ACTION_3}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="opt-card">
+      <div class="card-header amber">
+        <h3>{{CARD_3_TITLE}}</h3>
+        <span class="priority p1">{{CARD_3_PRIORITY}}</span>
+      </div>
+      <div class="card-body">
+        <div class="savings-row">
+          <span class="savings-value">{{CARD_3_SAVINGS}}</span>
+          <span class="savings-label">{{CARD_3_SAVINGS_LABEL}}</span>
+        </div>
+        <div class="finding">
+          {{CARD_3_FINDING}}
+        </div>
+        <div class="actions">
+          <ul>
+            <li>{{CARD_3_ACTION_1}}</li>
+            <li>{{CARD_3_ACTION_2}}</li>
+            <li>{{CARD_3_ACTION_3}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="opt-card">
+      <div class="card-header amber">
+        <h3>{{CARD_4_TITLE}}</h3>
+        <span class="priority p1">{{CARD_4_PRIORITY}}</span>
+      </div>
+      <div class="card-body">
+        <div class="savings-row">
+          <span class="savings-value">{{CARD_4_SAVINGS}}</span>
+          <span class="savings-label">{{CARD_4_SAVINGS_LABEL}}</span>
+        </div>
+        <div class="finding">
+          {{CARD_4_FINDING}}
+        </div>
+        <div class="actions">
+          <ul>
+            <li>{{CARD_4_ACTION_1}}</li>
+            <li>{{CARD_4_ACTION_2}}</li>
+            <li>{{CARD_4_ACTION_3}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5: Platform Modernization / Feature Adoption -->
+    <div class="opt-card">
+      <div class="card-header blue">
+        <h3>{{CARD_5_TITLE}}</h3>
+        <span class="priority p2">{{CARD_5_PRIORITY}}</span>
+      </div>
+      <div class="card-body">
+        <div class="savings-row">
+          <span class="savings-value">{{CARD_5_SAVINGS}}</span>
+          <span class="savings-label">{{CARD_5_SAVINGS_LABEL}}</span>
+        </div>
+        <div class="finding">
+          {{CARD_5_FINDING}}
+        </div>
+        <div class="actions">
+          <ul>
+            <li>{{CARD_5_ACTION_1}}</li>
+            <li>{{CARD_5_ACTION_2}}</li>
+            <li>{{CARD_5_ACTION_3}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6: Current State — What's Working -->
+    <div class="opt-card">
+      <div class="card-header" style="background: var(--gray-100);">
+        <h3 style="color: var(--gray-600);">Current State — What's Working</h3>
+      </div>
+      <div class="card-body">
+        <div class="finding" style="font-size: 11px; line-height: 1.7;">
+          {{CURRENT_STATE_ITEMS}}
+          <!-- Format each line as: checkmark <strong>Label</strong> — detail<br> -->
+        </div>
+        <div class="actions" style="margin-top: auto;">
+          <ul>
+            <li>{{CURRENT_STATE_NOTE_1}}</li>
+            <li>{{CURRENT_STATE_NOTE_2}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline-section">
+      <h3>Timeline</h3>
+      <div class="timeline-bar">
+        <div class="phase phase-red">
+          <div class="name">{{TIMELINE_1_NAME}}</div>
+          <div class="desc">{{TIMELINE_1_DESC}}</div>
+        </div>
+        <div class="phase phase-orange">
+          <div class="name">{{TIMELINE_2_NAME}}</div>
+          <div class="desc">{{TIMELINE_2_DESC}}</div>
+        </div>
+        <div class="phase phase-orange">
+          <div class="name">{{TIMELINE_3_NAME}}</div>
+          <div class="desc">{{TIMELINE_3_DESC}}</div>
+        </div>
+        <div class="phase phase-blue">
+          <div class="name">{{TIMELINE_4_NAME}}</div>
+          <div class="desc">{{TIMELINE_4_DESC}}</div>
+        </div>
+        <div class="phase phase-blue">
+          <div class="name">{{TIMELINE_5_NAME}}</div>
+          <div class="desc">{{TIMELINE_5_DESC}}</div>
+        </div>
+        <div class="phase phase-green">
+          <div class="name">{{TIMELINE_6_NAME}}</div>
+          <div class="desc">{{TIMELINE_6_DESC}}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="metrics">
+      <div class="metric"><span class="val">{{FOOTER_METRIC_1_VAL}}</span><span class="lbl">{{FOOTER_METRIC_1_LBL}}</span></div>
+      <div class="metric"><span class="val">{{FOOTER_METRIC_2_VAL}}</span><span class="lbl">{{FOOTER_METRIC_2_LBL}}</span></div>
+      <div class="metric"><span class="val">{{FOOTER_METRIC_3_VAL}}</span><span class="lbl">{{FOOTER_METRIC_3_LBL}}</span></div>
+      <div class="metric"><span class="val">{{FOOTER_METRIC_4_VAL}}</span><span class="lbl">{{FOOTER_METRIC_4_LBL}}</span></div>
+      <div class="metric"><span class="val">{{FOOTER_METRIC_5_VAL}}</span><span class="lbl">{{FOOTER_METRIC_5_LBL}}</span></div>
+    </div>
+    <div>Databricks &nbsp;|&nbsp; Confidential</div>
+  </div>
+</div>
+
+</body>
+</html>
